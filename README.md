@@ -5,9 +5,10 @@ official forums went offline. 482 articles, 2018 to 2026, with all their
 images.
 
 **The source is gone.** `forums.bhvr.com` stopped resolving in December 2026,
-after the removal Behaviour announced for October 2026. The last successful
-capture was 7 December 2026, and this archive is now closed: nothing further
-will be added, and links back to the original pages no longer resolve.
+after the removal Behaviour announced for October 2026. The newest article here
+is 10.2.2, posted 20 October 2026; the last sync ran on 7 December and found
+nothing further. This archive is closed, and the `source:` links in each page
+no longer resolve.
 
 ### **→ [Open the archive](archive/index.md)**
 
@@ -115,15 +116,15 @@ GIFs in Developer Updates. Later runs take seconds unless something changed.
   `manifest.json` is skipped, and a stored image is never refetched.
 - **Resumable.** The manifest is checkpointed after every article, so an
   interrupted run picks up where it stopped.
-- **Polite.** One request at a time, throttled by `--delay`, with four retries
-  and exponential backoff on network errors and HTTP 429.
+- **Polite.** One request at a time, throttled by `--delay`, with retries and
+  exponential backoff on network errors and HTTP 429.
 - **Honest about failures.** A failed article is reported to stderr and the run
   continues; unhandled HTML tags are listed at the end.
 - **Patient about outages.** Six retries with backoff ride out a short
   interruption. If every attempt fails because the forum is in maintenance
   (502/503/504) or cannot be reached at all (DNS, refused connection), the bot
-  exits 75 having changed nothing, and the weekly run reports it and waits
-  rather than failing. Once the forum is gone for good, that is every run.
+  exits 75 having changed nothing, rather than reporting a failure. Now that
+  the forum is gone, that is every run.
 
 **How it works**
 
