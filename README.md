@@ -79,8 +79,8 @@ not part of the post, so it is skipped.
 They live in one shared `archive/images/` folder, named by the first 16 hex
 digits of their SHA-256 plus the original filename. Identity is the digest
 alone, so a divider bar used on two hundred pages is stored once and referenced
-from each. Deduplication takes the 671 stored files well below the number of references. Every image is listed in
-`manifest.json` with its source URL, size and full digest.
+from each. That turns 1,922 references into 671 stored files. Every image is
+listed in `manifest.json` with its source URL, size and full digest.
 
 </details>
 
