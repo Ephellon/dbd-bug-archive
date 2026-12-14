@@ -1,8 +1,13 @@
 # dbd-bug-archive
 
-Every Dead by Daylight patch note and developer update, saved before
-[the forums](https://forums.bhvr.com/dead-by-daylight/kb/patchnotes) take them
-down in October 2026. 479 articles, 2018 to 2026, with all their images.
+Every Dead by Daylight patch note and developer update, saved before the
+official forums went offline. 482 articles, 2018 to 2026, with all their
+images.
+
+**The source is gone.** `forums.bhvr.com` stopped resolving in December 2026,
+after the removal Behaviour announced for October 2026. The last successful
+capture was 7 December 2026, and this archive is now closed: nothing further
+will be added, and links back to the original pages no longer resolve.
 
 ### **→ [Open the archive](archive/index.md)**
 
@@ -20,7 +25,7 @@ straight through a section without coming back here.
 
 | Section | Articles | What it covers |
 | --- | ---: | --- |
-| [Live](archive/patch-notes/live/) | 135 | the main game everyone plays |
+| [Live](archive/patch-notes/live/) | 138 | the main game everyone plays |
 | [Player Test Build](archive/patch-notes/player-test-build/) | 66 | the test server, before changes go live |
 | [Archive: Steam](archive/patch-notes/archive-steam/) | 57 | Steam-only fixes |
 | [Archive: PS4](archive/patch-notes/archive-ps4/) | 56 | PlayStation-only fixes |
@@ -56,7 +61,7 @@ archive/
   patch-notes/<section>/<slug>.md   one article
   developer-updates/<slug>.md
 dbd_archive.py                      the bot that produced all of the above
-summarize.py                        writes the AI TL;DR for new articles
+summarize.py                        wrote the AI TL;DR for each article
 ```
 
 Filenames keep the forum's own slug, so the original URL is recoverable from
@@ -74,7 +79,7 @@ not part of the post, so it is skipped.
 They live in one shared `archive/images/` folder, named by the first 16 hex
 digits of their SHA-256 plus the original filename. Identity is the digest
 alone, so a divider bar used on two hundred pages is stored once and referenced
-from each. That takes 1906 files down to 667. Every image is listed in
+from each. Deduplication takes the 671 stored files well below the number of references. Every image is listed in
 `manifest.json` with its source URL, size and full digest.
 
 </details>
@@ -155,24 +160,6 @@ TL;DR. The articles themselves are never touched.
 
 </details>
 
-<details>
-<summary><b>Weekly sync</b></summary>
-
-<br>
-
-[`.github/workflows/archive.yml`](.github/workflows/archive.yml) re-runs the
-bot every Sunday night and commits anything new, so posts made before the knowledge
-base comes down are not missed. It can also be run on demand from the Actions
-tab.
-
-A quiet week produces no commit. If an article lands without a summary —
-because the `OFFSER_TOKEN` secret is unset or the offload server is
-unreachable — the commit message names it and the run logs a warning, so it is
-visible rather than silently absent.
-
-Delete the workflow once the archive is locked.
-
-</details>
 
 ---
 
