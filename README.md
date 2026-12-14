@@ -114,10 +114,11 @@ GIFs in Developer Updates. Later runs take seconds unless something changed.
   and exponential backoff on network errors and HTTP 429.
 - **Honest about failures.** A failed article is reported to stderr and the run
   continues; unhandled HTML tags are listed at the end.
-- **Patient about outages.** The forum takes its API down for maintenance from
-  time to time. Six retries with backoff ride out a short one; a longer one
-  exits 75, changing nothing, and the weekly run reports it and waits for the
-  next week rather than failing.
+- **Patient about outages.** Six retries with backoff ride out a short
+  interruption. If every attempt fails because the forum is in maintenance
+  (502/503/504) or cannot be reached at all (DNS, refused connection), the bot
+  exits 75 having changed nothing, and the weekly run reports it and waits
+  rather than failing. Once the forum is gone for good, that is every run.
 
 **How it works**
 

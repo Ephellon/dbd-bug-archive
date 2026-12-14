@@ -82,6 +82,7 @@ class Fetcher:
     def get(self, url: str) -> bytes:
         last_err: Exception | None = None
         unavailable = 0
+        unreachable = 0
         for attempt in range(self.retries):
             self._throttle()
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -95,6 +96,13 @@ class Fetcher:
                 if err.code in (502, 503, 504):
                     unavailable += 1
                 last_err = err
+            except urllib.error.URLError as err:
+                # HTTPError is handled above, so anything left here failed
+                # below HTTP: DNS, a refused connection, a proxy that could
+                # not tunnel, TLS. On a forum being decommissioned that is the
+                # normal end state, not something to fail a build over.
+                unreachable += 1
+                last_err = err
             except Exception as err:  # noqa: BLE001 - network is network
                 last_err = err
             # Cap the backoff: the forum's maintenance windows outlast any
@@ -104,6 +112,10 @@ class Fetcher:
             raise SourceUnavailable(
                 f"the forum is not serving the API ({last_err}). This is "
                 "usually a maintenance window; nothing has been changed.")
+        if unreachable == self.retries:
+            raise SourceUnavailable(
+                f"the forum cannot be reached ({last_err}). The host may have "
+                "been taken down; nothing has been changed.")
         raise RuntimeError(f"giving up on {url}: {last_err}")
 
     def get_json(self, url: str):
